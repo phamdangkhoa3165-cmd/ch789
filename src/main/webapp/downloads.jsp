@@ -10,6 +10,10 @@
 <body>
     <h1>Downloads</h1>
 
+    <c:if test="${not empty downloadError}">
+        <p role="alert"><strong><c:out value="${downloadError}"/></strong></p>
+    </c:if>
+
     <c:choose>
         <c:when test="${not empty userEmail}">
             <p><strong>User Email:</strong> <c:out value="${userEmail}"/></p>
@@ -22,17 +26,27 @@
         </c:otherwise>
     </c:choose>
 
-    <h2>86 - True Life Songs and Pictures</h2>
-    <p><a href="music/8601.mp3">MP3 8601</a></p>
+    <c:if test="${not empty sessionScope.product}">
+        <h2>Selected album</h2>
+        <p><strong>Album:</strong> <c:out value="${sessionScope.product.description}"/></p>
+        <p><strong>Product code:</strong> <c:out value="${sessionScope.product.code}"/></p>
+        <c:url var="albumUrl" value="/music/${sessionScope.product.code}.mp3"/>
+        <p><a href="<c:out value='${albumUrl}'/>">Download this album</a></p>
+    </c:if>
 
-    <h2>Paddlefoot - The first CD</h2>
-    <p><a href="music/pf01.mp3">MP3 pf01</a></p>
-
-    <h2>Paddlefoot - The second CD</h2>
-    <p><a href="music/pf02.mp3">MP3 pf02</a></p>
-
-    <h2>Joe Rut - Genuine Wood Grained Finish</h2>
-    <p><a href="music/jr01.mp3">MP3 jr01</a></p>
+    <h2>Choose an album</h2>
+    <ul>
+        <c:forEach var="product" items="${products}">
+            <li>
+                <c:url var="productUrl" value="/download">
+                    <c:param name="action" value="checkUser"/>
+                    <c:param name="productCode" value="${product.code}"/>
+                </c:url>
+                <a href="<c:out value='${productUrl}'/>"><c:out value="${product.description}"/></a>
+                (<c:out value="${product.code}"/>)
+            </li>
+        </c:forEach>
+    </ul>
 
     <p>
         <a href="download?action=viewCookies">View All Cookies</a>

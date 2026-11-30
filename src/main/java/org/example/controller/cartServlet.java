@@ -9,6 +9,7 @@ import jakarta.servlet.http.HttpSession;
 import org.example.model.business.Cart;
 import org.example.model.business.LineItem;
 import org.example.model.business.Product;
+import org.example.model.data.ProductIO;
 
 import java.io.IOException;
 
@@ -18,7 +19,7 @@ public class cartServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        processRequest(request, response);
+        doPost(request, response);
     }
 
     @Override
@@ -36,7 +37,7 @@ public class cartServlet extends HttpServlet {
         }
 
         if (action.equals("shop")) {
-            url = "/index.html";
+            url = "/loadProducts";
         } else if (action.equals("checkout")) {
             Cart cart = getCart(request);
             if (cart == null || cart.getItems().isEmpty()) {
@@ -53,8 +54,18 @@ public class cartServlet extends HttpServlet {
                 url = "/checkout.jsp";
             } else {
                 request.getSession().removeAttribute("cart");
-                url = "/index.html";
+                url = "/loadProducts";
             }
+        } else if (action.equals("remove")) {
+            Cart cart = getCart(request);
+            String productCode = request.getParameter("productCode");
+            Product product = productCode == null
+                    ? null : ProductIO.getProduct(productCode, getServletContext());
+            if (cart != null && product != null) {
+                cart.removeItem(new LineItem(product, 0));
+            }
+            request.getSession().setAttribute("cart", cart == null ? new Cart() : cart);
+            url = "/cart.jsp";
         } else if (action.equals("cart") || action.equals("update")) {
             HttpSession session = request.getSession();
             Cart cart = (Cart) session.getAttribute("cart");
@@ -64,7 +75,7 @@ public class cartServlet extends HttpServlet {
 
             String productCode = request.getParameter("productCode");
             if (productCode != null) {
-                Product product = createProduct(productCode);
+                Product product = ProductIO.getProduct(productCode, getServletContext());
                 if (product != null) {
                     int quantity = parseQuantity(request.getParameter("quantity"));
                     LineItem lineItem = new LineItem(product, quantity);
@@ -116,19 +127,4 @@ public class cartServlet extends HttpServlet {
         }
     }
 
-    private Product createProduct(String code) {
-        switch (code) {
-            case "8601":
-                return new Product(code,
-                        "86 (the band) - True Life Songs and Pictures", 14.95);
-            case "pf01":
-                return new Product(code, "Paddlefoot - The first CD", 12.95);
-            case "pf02":
-                return new Product(code, "Paddlefoot - The second CD", 12.95);
-            case "jr01":
-                return new Product(code, "Joe Rut - Genuine Wood Grained Finish", 12.95);
-            default:
-                return null;
-        }
-    }
 }
