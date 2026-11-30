@@ -1,0 +1,66 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 85%;
+    color: #000;
+    margin: 1.5em 2em;
+}
+
+h1 {
+    font-size: 140%;
+    color: teal;
+    margin-bottom: 0.5em;
+}
+
+table {
+    border: 1px solid #000;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border: 1px solid #000;
+    text-align: left;
+    padding: 0.5em 0.6em;
+}
+
+.right {
+    text-align: right;
+    min-width: 65px;
+}
+
+form {
+    margin: 0;
+}
+
+input[type="submit"] {
+    font-family: inherit;
+    font-size: 100%;
+    color: #000;
+    background: linear-gradient(to bottom, #f7f7f7, #e2e2e2);
+    border: 1px solid #999;
+    border-radius: 2px;
+    padding: 2px 8px;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover {
+    background: linear-gradient(to bottom, #efefef, #d8d8d8);
+}
+
+input[type="submit"]:active {
+    background: #dcdcdc;
+}
+
+.qty-input {
+    width: 3em;
+    box-sizing: border-box;
+    margin-right: 0.5em;
+}
+
+.cart-table {
+    margin-bottom: 1em;
+}
+
+.view-cart {
+    margin-top: 1em;
+}
