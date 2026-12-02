@@ -16,4 +16,10 @@ public class ProductsServlet extends HttpServlet {
         request.getSession().setAttribute("products", ProductIO.getProducts(getServletContext()));
         request.getRequestDispatcher("/index.jsp").forward(request, response);
     }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        doGet(request, response);
+    }
 }

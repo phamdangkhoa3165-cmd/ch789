@@ -1,0 +1,13 @@
+<header class="site-header">
+    <a class="brand" href="${pageContext.request.contextPath}/loadProducts">
+        <span class="brand-mark" aria-hidden="true">J</span>
+        <span>Music <strong>Store</strong></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+        <a href="${pageContext.request.contextPath}/loadProducts">Store</a>
+        <a href="${pageContext.request.contextPath}/cart">Cart</a>
+        <a href="${pageContext.request.contextPath}/register.jsp">Register</a>
+        <a href="${pageContext.request.contextPath}/download">Downloads</a>
+        <a href="${pageContext.request.contextPath}/emailList">Email list</a>
+    </nav>
+</header>

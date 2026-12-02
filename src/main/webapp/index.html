@@ -2,76 +2,104 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Murach's Java Servlets and JSP</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Music Store | Albums</title>
     <link rel="stylesheet" href="main.css" type="text/css">
 </head>
 <body>
-    <header>
-        <h1>CD list</h1>
-
-        <table class="cart-CD">
-            <thead>
-                <tr>
-                    <th>Description</th>
-                    <th class="right">Price</th>
-                    <th></th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>86 (the band) - True Life Songs and Pictures</td>
-                    <td class="right">$14.95</td>
-                    <td>
-                        <form action="cart" method="post">
-                            <input type="hidden" name="productCode" value="8601">
-                            <input type="hidden" name="quantity" value="1">
-                            <input type="hidden" name="action" value="cart">
-                            <input type="submit" value="Add To Cart">
-                        </form>
-                    </td>
-                </tr>
-                <tr>
-                    <td>Paddlefoot - The first CD</td>
-                    <td class="right">$12.95</td>
-                    <td>
-                        <form action="cart" method="post">
-                            <input type="hidden" name="productCode" value="pf01">
-                            <input type="hidden" name="quantity" value="1">
-                            <input type="hidden" name="action" value="cart">
-                            <input type="submit" value="Add To Cart">
-                        </form>
-                    </td>
-                </tr>
-                <tr>
-                    <td>Paddlefoot - The second CD</td>
-                    <td class="right">$12.95</td>
-                    <td>
-                        <form action="cart" method="post">
-                            <input type="hidden" name="productCode" value="pf02">
-                            <input type="hidden" name="quantity" value="1">
-                            <input type="hidden" name="action" value="cart">
-                            <input type="submit" value="Add To Cart">
-                        </form>
-                    </td>
-                </tr>
-                <tr>
-                    <td>Joe Rut - Genuine Wood Grained Finish</td>
-                    <td class="right">$12.95</td>
-                    <td>
-                        <form action="cart" method="post">
-                            <input type="hidden" name="productCode" value="jr01">
-                            <input type="hidden" name="quantity" value="1">
-                            <input type="hidden" name="action" value="cart">
-                            <input type="submit" value="Add To Cart">
-                        </form>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-
-        <button class="view-cart"><a href="cart">View Cart</a></button>
-        <p><a href="register.jsp">Register</a></p>
-        <p><a href="download">Downloads</a></p>
+    <header class="site-header">
+        <a class="brand" href="loadProducts">
+            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span>Music <strong>Store</strong></span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="loadProducts">Store</a>
+            <a href="cart">Cart</a>
+            <a href="register.jsp">Register</a>
+            <a href="download">Downloads</a>
+            <a href="emailList">Email list</a>
+        </nav>
     </header>
+    <main class="page-shell">
+        <section class="page-intro">
+            <p class="eyebrow">Find your next favorite</p>
+            <h1>Music albums</h1>
+            <p class="page-description">Browse the collection, add an album to your cart, and enjoy the music.</p>
+        </section>
+
+        <section class="panel" aria-labelledby="album-list-title">
+            <h2 id="album-list-title">Available albums</h2>
+            <div class="table-wrap">
+                <table class="cart-CD">
+                    <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th class="right">Price</th>
+                        <th><span class="visually-hidden">Action</span></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><strong>86 (the band) - True Life Songs and Pictures</strong></td>
+                        <td class="right price-cell">$14.95</td>
+                        <td>
+                            <form class="inline-form" action="cart" method="post">
+                                <input type="hidden" name="productCode" value="8601">
+                                <input type="hidden" name="quantity" value="1">
+                                <input type="hidden" name="action" value="cart">
+                                <input type="submit" value="Add to cart">
+                            </form>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Paddlefoot - The first CD</strong></td>
+                        <td class="right price-cell">$12.95</td>
+                        <td>
+                            <form class="inline-form" action="cart" method="post">
+                                <input type="hidden" name="productCode" value="pf01">
+                                <input type="hidden" name="quantity" value="1">
+                                <input type="hidden" name="action" value="cart">
+                                <input type="submit" value="Add to cart">
+                            </form>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Paddlefoot - The second CD</strong></td>
+                        <td class="right price-cell">$12.95</td>
+                        <td>
+                            <form class="inline-form" action="cart" method="post">
+                                <input type="hidden" name="productCode" value="pf02">
+                                <input type="hidden" name="quantity" value="1">
+                                <input type="hidden" name="action" value="cart">
+                                <input type="submit" value="Add to cart">
+                            </form>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Joe Rut - Genuine Wood Grained Finish</strong></td>
+                        <td class="right price-cell">$12.95</td>
+                        <td>
+                            <form class="inline-form" action="cart" method="post">
+                                <input type="hidden" name="productCode" value="jr01">
+                                <input type="hidden" name="quantity" value="1">
+                                <input type="hidden" name="action" value="cart">
+                                <input type="submit" value="Add to cart">
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="content-links">
+                <a href="cart">View your cart</a>
+                <a href="register.jsp">Register for downloads</a>
+                <a href="download">Browse downloads</a>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <span>Music Store</span>
+        <span>Servlet and JSP learning project</span>
+    </footer>
 </body>
 </html>
